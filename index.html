@@ -1,14 +1,185 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- COLE AQUI, NESTA LINHA, A METATAG DA META -->
-  <title>AI Agenda</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agenda: cadastro de testadores</title>
+<!-- COLE AQUI, NESTA LINHA, A METATAG DA META -->
+<meta name="description" content="AI Agenda: anote seus plantões no Google Agenda mandando uma mensagem no WhatsApp. Cadastre-se para testar de graça.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4a5560,#a9b6bf);--pan:light-dark(#e3ecf0,#18262e);--sl:light-dark(#2e6f8e,#6fb0cf);--red:#e3120b;--line:light-dark(#d5dee3,#2a3a44);--card:light-dark(#fff,#14222a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:20px}h3{font-size:20px;margin-bottom:6px}
+a{color:var(--sl)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.tab{width:14px;height:28px;background:var(--red)}
+.nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:15px}
+@media(max-width:600px){.nav{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;padding-block:48px 56px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:32px}}
+.lead{font-size:18px;color:var(--mut);margin:18px 0 28px;max-width:34em}
+.badge{display:inline-block;background:var(--pan);color:var(--sl);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+form,.ok{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 10px 30px rgb(0 0 0/.06)}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.hint{font-weight:400;color:var(--mut);font-size:13px;display:block}
+input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:16px;min-height:48px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut);margin:4px 0 18px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:10px;background:var(--red);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(.92)}
+.err{color:var(--red);font-size:14px;margin:-8px 0 12px;display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button[disabled]{opacity:.7;cursor:wait}
+.small{font-size:13px;color:var(--mut);margin:12px 0 0;text-align:center}
+.ok{display:none}.ok ol{padding-left:20px;margin:14px 0 20px}.ok li{margin-bottom:8px}
+.code{font-family:ui-monospace,monospace;background:var(--pan);padding:2px 8px;border-radius:6px}
+.phone{justify-self:center;width:min(100%,340px);background:#1b2429;border-radius:36px;padding:12px;box-shadow:0 24px 60px rgb(0 0 0/.18)}
+.scr{background:light-dark(#eef3f5,#0e171c);border-radius:26px;overflow:hidden}
+.top{background:var(--sl);color:#fff;padding:14px 18px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.av{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--sl);display:grid;place-items:center;font-size:13px;font-weight:700}
+.msgs{padding:16px 12px 20px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
+.m{max-width:85%;padding:9px 12px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 1px 1px rgb(0 0 0/.06)}
+.m.me{align-self:flex-end;background:light-dark(#d9ecf5,#24465a)}
+.m b{font-weight:600}
+.band{background:var(--pan);padding-block:56px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{border-top:3px solid var(--sl);padding-top:16px}
+.n{font-family:"Source Serif 4",serif;font-size:40px;color:var(--red);line-height:1}
+.st p{color:var(--mut);margin:6px 0 0}
+.sec{padding-block:56px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ex div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px}
+.ex span{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px;min-height:28px}
+details p{color:var(--mut);margin:10px 0 0;max-width:62ch}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
 </head>
-<body style="font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px;">
-  <h1>AI Agenda</h1>
-  <p>Assistente pessoal para organização da agenda de trabalho e escalas,
-     com atendimento via WhatsApp.</p>
+<body>
+<header><div class="wrap"><div class="logo"><span class="tab"></span>AI Agenda</div><nav class="nav"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#cadastro">Quero testar</a></nav></div></header>
+
+<main>
+<section class="wrap hero" id="cadastro">
+  <div>
+    <span class="badge">Versão de teste gratuita</span>
+    <h1>Seus plantões no Google Agenda, anotados por uma mensagem no WhatsApp</h1>
+    <p class="lead">Escreva do seu jeito, como “plantão dia 20 no Hospital Central das 19h às 7h”, e o assistente coloca na sua agenda, avisa se houver conflito e soma suas horas do mês.</p>
+
+    <form id="f" novalidate>
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" autocomplete="name" placeholder="Como você quer ser chamado(a)">
+      <label for="email">Seu e-mail do Gmail <span class="hint">É onde sua agenda de plantões vai aparecer.</span></label>
+      <input type="email" id="email" autocomplete="email" placeholder="voce@gmail.com">
+      <label class="chk"><input type="checkbox" id="ok"> <span>Li e aceito os <a href="#termos">termos de teste</a> e a <a href="https://aiagendaschedule.github.io/privacidade.html">política de privacidade</a>.</span></label>
+      <div class="hp" aria-hidden="true"><label for="site">Deixe em branco</label><input type="text" id="site" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="e" role="alert"></p>
+      <button type="submit" id="bt">Quero testar</button>
+      <p class="small">Sem custo e sem instalar nada. Liberamos os acessos aos poucos.</p>
+    </form>
+
+    <div class="ok" id="ok-box" role="status">
+      <h3 id="ok-t">Recebemos seu cadastro!</h3>
+      <ol>
+        <li>Toque no botão abaixo para abrir a conversa com o assistente no WhatsApp e envie a mensagem que já vem escrita.</li>
+        <li>Seu acesso fica em análise. Assim que for liberado, você recebe o aviso nessa mesma conversa.</li>
+        <li>Depois, aceite o convite da agenda “Plantões – seu nome” que chega no seu e-mail.</li>
+      </ol>
+      <a class="btn" id="wa" href="#">Abrir no WhatsApp</a>
+      <p class="small">Seu código pessoal: <span class="code" id="cod"></span></p>
+    </div>
+  </div>
+
+  <div class="phone" aria-label="Exemplo de conversa com o assistente">
+    <div class="scr">
+      <div class="top"><span class="av">AI</span>AI Agenda</div>
+      <div class="msgs">
+        <div class="m me">plantão dia 20 no Hospital Central das 19 às 7</div>
+        <div class="m">✅ Anotado! <b>Dom, 20/12</b>, 19h às 7h, Hospital Central.</div>
+        <div class="m me">e toda terça de janeiro na UPA Norte, 7 às 19</div>
+        <div class="m">✅ 4 plantões anotados: 5, 12, 19 e 26/01, 7h às 19h, UPA Norte.</div>
+        <div class="m me">quantas horas fiz em dezembro?</div>
+        <div class="m">📋 Dezembro: <b>9 plantões</b><br>⏱️ Total: <b>108h</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como"><div class="wrap">
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><h3>Cadastre-se</h3><p>Só nome e e-mail. Depois, abra a conversa no WhatsApp com um toque.</p></div>
+    <div class="st"><div class="n">2</div><h3>Aguarde a liberação</h3><p>Liberamos cada testador pessoalmente, e o aviso chega no próprio WhatsApp.</p></div>
+    <div class="st"><div class="n">3</div><h3>Mande seus plantões</h3><p>Eles aparecem numa agenda “Plantões – seu nome” no seu Google Agenda, no celular e no computador.</p></div>
+  </div>
+</div></section>
+
+<section class="sec wrap">
+  <h2>O que você pode pedir</h2>
+  <div class="ex">
+    <div>“plantão amanhã no Hospital Central, noite”<span>Anota com o horário padrão que você definir</span></div>
+    <div>“toda segunda de fevereiro, 7 às 13”<span>Plantões que se repetem</span></div>
+    <div>“meus plantões de janeiro”<span>Lista do mês</span></div>
+    <div>“fechamento de dezembro”<span>Total de plantões e horas</span></div>
+    <div>“troca o plantão do dia 15 para o dia 16”<span>Muda data ou horário</span></div>
+    <div>“tenho conflito esse mês?”<span>Avisa plantões sobrepostos</span></div>
+  </div>
+</section>
+
+<section class="band" id="duvidas"><div class="wrap">
+  <h2>Dúvidas</h2>
+  <details><summary>Quanto custa?</summary><p>Nada durante o teste. Se um dia o serviço passar a ser pago, você será avisado antes e poderá decidir se continua.</p></details>
+  <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. Tudo acontece numa conversa de WhatsApp e no Google Agenda que você já usa.</p></details>
+  <details><summary>O assistente mexe na minha agenda pessoal?</summary><p>Não. Os plantões ficam numa agenda separada com o seu nome, “Plantões – seu nome”, que aparece junto das suas, com cor própria.</p></details>
+  <details><summary>E os meus dados?</summary><p>Guardamos só o necessário para o serviço funcionar: nome, e-mail, número de WhatsApp e seus plantões. Nunca escreva nomes ou dados de pacientes. Você pode pedir para apagar tudo a qualquer momento.</p></details>
+  <details id="termos"><summary>Termos de teste</summary><p>Este é um serviço gratuito em fase de teste, oferecido sem garantia de funcionamento contínuo. Ele pode mudar ou ser encerrado, com aviso prévio. Seu retorno nos ajuda a melhorar: mande sugestões a qualquer momento escrevendo “feedback” na conversa.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>AI Agenda</span><a href="https://aiagendaschedule.github.io/privacidade.html">Política de privacidade</a></div></footer>
+
+<script>
+{
+// Endereço do robô (servidor no Render). Se o endereço mudar, troque só esta linha.
+const SERVIDOR='https://agenda-telegram.onrender.com';
+const f=document.getElementById('f'),e=document.getElementById('e'),bt=document.getElementById('bt');
+const erro=m=>{e.textContent=m;e.style.display='block'};
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const nome=document.getElementById('nome').value.trim(),email=document.getElementById('email').value.trim(),ok=document.getElementById('ok').checked;
+  let msg='';
+  if(nome.length<2)msg='Escreva seu nome.';
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))msg='Confira o e-mail.';
+  else if(!ok)msg='Para continuar, marque que aceita os termos.';
+  if(msg){erro(msg);return}
+  e.style.display='none';
+  bt.disabled=true;bt.textContent='Enviando… pode levar até 1 minuto';
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),90000);
+  try{
+    const r=await fetch(SERVIDOR+'/cadastro',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({nome,email,aceite:true,site:document.getElementById('site').value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok){erro(d.erro||'Não consegui enviar agora. Tente de novo em alguns minutos.');return}
+    document.getElementById('ok-t').textContent='Recebemos seu cadastro, '+nome.split(' ')[0]+'!';
+    document.getElementById('cod').textContent=d.codigo||'';
+    document.getElementById('wa').href=d.whatsapp_link;
+    f.style.display='none';document.getElementById('ok-box').style.display='block';
+    document.getElementById('ok-box').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(x){
+    erro('Não consegui falar com o assistente agora. Tente de novo em alguns minutos.');
+  }finally{clearTimeout(t);bt.disabled=false;bt.textContent='Quero testar'}
+});
+}
+</script>
 </body>
 </html>
